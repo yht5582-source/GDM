@@ -603,6 +603,7 @@ new ResizeObserver(drawMap).observe($('mm'));
     const joined=values.join('；');
     if(joined&&joined.length<=250&&size+joined.length<=550){ rows.push([label,joined]);size+=joined.length; }
    }
+   if(!rows.length&&document.querySelector('#diagnosis:not([hidden]) #dx-result.empty'))rows.push(['診斷判讀','尚未完成評估，未產生診斷結果。']);
    if(!rows.length)return;
    const panel=document.createElement('aside');panel.className='paper-spotlight';panel.id='paper-spotlight';
    const head=document.createElement('h2');head.textContent='列印重點';panel.append(head);
@@ -612,7 +613,8 @@ new ResizeObserver(drawMap).observe($('mm'));
    }
    const note=document.createElement('small');note.textContent='摘自本頁既有結果；完整判讀與限制見下方。';panel.append(note);
    const title=[...root.querySelectorAll(config.title||':scope > h1,:scope > .print-header,:scope > .print-head,:scope > header')].find(n=>n.parentElement===root&&shown(n,root,config.locked));
-   if(title)title.after(panel);else root.prepend(panel);
+   const printTitle=root.querySelector('main .print-head');
+   if(printTitle)printTitle.after(panel);else if(title)title.after(panel);else root.prepend(panel);
   }
   const wire=()=>window.addEventListener('beforeprint',prepare);
   if(document.readyState==='complete')wire();else window.addEventListener('load',wire,{once:true});
